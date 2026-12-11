@@ -24,6 +24,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
         if (DEBUG) Log.d(TAG, "Received boot completed intent: ${intent.action}")
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             val hasNonRemovableEuicc =
+                context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_EUICC) &&
                 context.resources
                     .getIntArray(com.android.internal.R.array.non_removable_euicc_slots)
                     .isNotEmpty()

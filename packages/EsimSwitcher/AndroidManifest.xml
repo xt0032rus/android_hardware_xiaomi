@@ -41,6 +41,7 @@
 
         <activity
             android:name=".EsimSettingsActivity"
+            android:enabled="false"
             android:configChanges="orientation|screenSize"
             android:exported="true"
             android:label="@string/esim_title">
